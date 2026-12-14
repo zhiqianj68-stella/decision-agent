@@ -1,0 +1,46 @@
+{
+  "method_id": "exp_strategy",
+  "name": "实验策略 (Experiment Strategy)",
+  "description": "实验设计方法，用于系统化地探索参数空间，高效获取实验数据。",
+  "decision_types": ["classification"],
+  "input_requirements": {
+    "objective": "实验目标描述",
+    "parameters": "待研究的参数及其取值范围",
+    "constraints": "实验约束条件"
+  },
+  "output_format": {
+    "experiments": "生成的实验配置列表",
+    "count": "实验总数"
+  },
+  "applicable_scenarios": [
+    "产品配方优化",
+    "算法参数调优",
+    "材料设计筛选",
+    "流程改进验证"
+  ],
+  "limitations": [
+    "依赖准确的参数空间定义",
+    "无法处理未预料因素",
+    "某些设计方法计算量较大"
+  ],
+  "design_methods": [
+    {
+      "name": "全因子设计 (Full Factorial)",
+      "description": "覆盖所有参数组合，精确但数量多"
+    },
+    {
+      "name": "拉丁方设计 (Latin Square)",
+      "description": "用于控制两个干扰因子的实验"
+    },
+    {
+      "name": "田口设计 (Taguchi)",
+      "description": "关注稳健性设计，减少实验次数"
+    },
+    {
+      "name": "随机设计 (Random)",
+      "description": "随机采样参数空间，简单直观"
+    }
+  ],
+  "related_papers": [],
+  "algorithm_ref": "algorithms/exp_strategy.py"
+}

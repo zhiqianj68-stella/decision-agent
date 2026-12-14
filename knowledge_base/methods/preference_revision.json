@@ -1,0 +1,35 @@
+{
+  "method_id": "preference_revision",
+  "name": "偏好修正 (Preference Revision)",
+  "description": "修正不一致的成对比较矩阵，使决策者的偏好表达更加一致和可操作。",
+  "decision_types": ["ranking", "selection"],
+  "input_requirements": {
+    "pair_matrix": "成对比较矩阵 (numpy array)",
+    "target_rankings": "目标排名顺序 (可选)",
+    "initial_weights": "初始权重向量 (可选)"
+  },
+  "output_format": {
+    "initial_weights": "修正前的权重",
+    "consistency_ratio": "初始一致性比率 CR",
+    "revised": "是否进行了修正",
+    "revised_weights": "修正后的权重 (如已修正)",
+    "new_consistency_ratio": "修正后 CR (如已修正)"
+  },
+  "applicable_scenarios": [
+    "AHP 矩阵一致性修正",
+    "专家意见整合",
+    "群体决策中的偏好冲突解决",
+    "历史决策经验的学习与应用"
+  ],
+  "limitations": [
+    "可能过度修正偏离专家真实判断",
+    "目标排名不准确时会导致错误引导",
+    "无法解决根本性的判断矛盾"
+  ],
+  "thresholds": {
+    "consistency_ratio": 0.1,
+    "description": "CR < 0.1 被认为一致性可接受"
+  },
+  "related_papers": ["data_driven_ahp_2023"],
+  "algorithm_ref": "algorithms/preference_revision.py"
+}

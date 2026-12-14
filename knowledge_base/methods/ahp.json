@@ -1,0 +1,62 @@
+{
+  "method_id": "ahp",
+  "name": "层次分析法 (Analytical Hierarchy Process)",
+  "description": "基于成对比较的多准则决策方法，通过构建层次结构和计算权重实现优先级排序。",
+  "decision_types": ["ranking", "selection"],
+  "input_requirements": {
+    "criteria": "决策准则列表",
+    "alternatives": "备选方案列表",
+    "criteria_matrix": "准则层成对比较矩阵",
+    "alternative_matrices": "各准则下的备选方案比较矩阵"
+  },
+  "output_format": {
+    "criteria_weights": "准则权重字典",
+    "criteria_cr": "准则层一致性比率",
+    "final_scores": "各备选方案最终得分",
+    "ranking": "推荐排名顺序"
+  },
+  "applicable_scenarios": [
+    "供应商选择",
+    "项目优先级排序",
+    "选址决策",
+    "产品设计方案评估",
+    "风险评估与管理"
+  ],
+  "limitations": [
+    "需要大量成对比较，维度增长时工作量呈指数增加",
+    "依赖专家主观判断",
+    "CR > 0.1 时需要修正",
+    "存在等级颠倒问题"
+  ],
+  "scales": {
+    "name": "Saaty 1-9 标度",
+    "values": {
+      "1": "同等重要",
+      "2": "稍微重要",
+      "3": "较强重要",
+      "4": "明显重要",
+      "5": "强烈重要",
+      "6": "非常强烈重要",
+      "7": "极端重要",
+      "8": "重要得多",
+      "9": "绝对重要"
+    }
+  },
+  "consistency": {
+    "ri_values": {
+      "1": 0,
+      "2": 0,
+      "3": 0.58,
+      "4": 0.90,
+      "5": 1.12,
+      "6": 1.24,
+      "7": 1.32,
+      "8": 1.41,
+      "9": 1.45,
+      "10": 1.49
+    },
+    "threshold": 0.1
+  },
+  "related_papers": ["data_driven_ahp_2023"],
+  "algorithm_ref": "algorithms/ahp.py"
+}

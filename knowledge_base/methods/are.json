@@ -1,0 +1,28 @@
+{
+  "method_id": "are",
+  "name": "分析规则引擎 (Analytical Rule Engine)",
+  "description": "基于规则的决策引擎，通过条件-结论对进行自动化决策。适用于结构化、可形式化的决策逻辑。",
+  "decision_types": ["classification", "ranking", "selection"],
+  "input_requirements": {
+    "rules": "规则列表，每条包含 condition 和 conclusion",
+    "data": "待评估的数据字典"
+  },
+  "output_format": {
+    "result": "匹配所有规则后的结论合并",
+    "rules_applied": "应用的规则数量"
+  },
+  "applicable_scenarios": [
+    "信用评分分类",
+    "医疗诊断辅助",
+    "风险等级评估",
+    "产品推荐筛选"
+  ],
+  "limitations": [
+    "需要预先定义完整规则集",
+    "规则间可能存在冲突",
+    "对模糊/不完整数据的处理能力有限",
+    "规则维护成本较高"
+  ],
+  "related_papers": [],
+  "algorithm_ref": "algorithms/are.py"
+}
